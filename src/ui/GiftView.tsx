@@ -1,6 +1,8 @@
 import type { ComponentChildren } from 'preact'
 import { describeArrival, formatDate } from '../dates.ts'
 import { type Gift, redeemUrl } from '../gift.ts'
+import { photoUrl, previewUrl } from '../preview.ts'
+import { Picture } from './Picture.tsx'
 import { useCopy } from './useCopy.ts'
 
 /** Always shows the domain: recipients should know where a link leads. */
@@ -38,7 +40,7 @@ const Body = ({ gift, today }: { gift: Gift; today: Date }) => {
     )
     case 'arriving': return (
       <>
-        {gift.photo && <img src={gift.photo} alt="" referrerpolicy="no-referrer" />}
+        <Picture src={photoUrl(gift.photo)} />
         <h2>{gift.title}</h2>
         <p>{gift.eta ? describeArrival(gift.eta, today) : 'È in arrivo'}</p>
         <Go href={gift.url}>Segui la spedizione</Go>
@@ -53,6 +55,7 @@ const Body = ({ gift, today }: { gift: Gift; today: Date }) => {
     )
     case 'media': return (
       <>
+        <Picture src={previewUrl(gift.url)} />
         <h2>{gift.title}</h2>
         <Go href={gift.url}>Guarda</Go>
       </>

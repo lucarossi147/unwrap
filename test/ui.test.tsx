@@ -152,6 +152,18 @@ it('shows a voucher without a code', () => {
   expect(screen.queryByRole('link')).toBeNull()
 })
 
+it('previews a Drive photo while writing and explains when it cannot', async () => {
+  render(<App />)
+  fireEvent.change(await screen.findByLabelText('Cosa c’è dentro'), { target: { value: 'media' } })
+  type('Link', 'https://drive.google.com/file/d/abc/view')
+  const image = document.querySelector('.link-preview img')!
+  expect(image.getAttribute('src')).toContain('thumbnail?id=abc')
+  fireEvent.error(image)
+  await screen.findByText(/Chiunque abbia il link/)
+  type('Link', 'https://drive.google.com/drive/folders/abc')
+  await screen.findByText(/non ha un’anteprima/)
+})
+
 it('reports a failed copy', async () => {
   vi.mocked(navigator.clipboard.writeText).mockRejectedValue(new Error())
   render(<GiftView gift={present.gifts[0]!} />)

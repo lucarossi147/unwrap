@@ -5,6 +5,7 @@ import { storage } from '../storage.ts'
 import { type ColorId, type PatternId, colors, patterns, ribbons, tileUrl } from '../wrapping.ts'
 import { kinds } from './fields.ts'
 import { Paper } from './Paper.tsx'
+import { Picture } from './Picture.tsx'
 import { themeStyle } from './theme.ts'
 import { useCopy } from './useCopy.ts'
 
@@ -21,6 +22,15 @@ const loadDraft = (): Present => {
   }
 }
 
+/** Lets the sender see right away whether the recipient will see the picture. */
+const LinkPreview = ({ src }: { src: string }) => (
+  <div class="link-preview" role="status">
+    <Picture src={src} fallback={src
+      ? 'L’immagine non si carica. Se è su Drive, condividila con «Chiunque abbia il link».'
+      : 'Questo link si aprirà con un tocco, ma non ha un’anteprima. Per mostrarla, usa il link di una singola foto.'} />
+  </div>
+)
+
 type InputProps = {
   path: string
   label: string
@@ -30,9 +40,10 @@ type InputProps = {
   type?: 'text' | 'url' | 'date' | 'area' | undefined
   hint?: string | undefined
   placeholder?: string | undefined
+  preview?: ((link: string) => string) | undefined
 }
 
-const Input = ({ path, label, value, errors, onInput, type = 'text', hint, placeholder }: InputProps) => {
+const Input = ({ path, label, value, errors, onInput, type = 'text', hint, placeholder, preview }: InputProps) => {
   const error = errors[path]
   const shared = {
     id: path, value, placeholder, 'aria-invalid': !!error, 'aria-describedby': `${path}-help`,
@@ -47,6 +58,7 @@ const Input = ({ path, label, value, errors, onInput, type = 'text', hint, place
           ? <input {...shared} type="date" />
           : <input {...shared} type="text" autocomplete="off" {...(type === 'url' && { inputMode: 'url', autocapitalize: 'off' })} />}
       <small id={`${path}-help`} class={error ? 'error' : ''}>{error ?? hint}</small>
+      {preview && value.startsWith('https://') && <LinkPreview src={preview(value)} />}
     </div>
   )
 }
