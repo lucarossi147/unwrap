@@ -31,7 +31,7 @@ export const Gift = v.variant('kind', [
     kind: v.literal('voucher'),
     title: required('Scrivi di che negozio è il buono'),
     amount: text(40),
-    code: required('Inserisci il codice del buono'),
+    code: text(120),
     url: link,
     until: date,
     note,
@@ -108,6 +108,6 @@ export const validate = (draft: unknown): Validation => {
     : { ok: false, errors: Object.fromEntries(result.issues.map(i => [v.getDotPath(i) ?? '', i.message])) }
 }
 
-/** Where to redeem a voucher: the given link or, for Amazon, its redeem page. */
-export const redeemUrl = ({ title, url }: { title: string; url: string }) =>
-  url || (/amazon/i.test(title) ? 'https://www.amazon.it/gc/redeem' : '')
+/** Where to redeem a voucher: the given link or, for an Amazon code, its redeem page. */
+export const redeemUrl = ({ title, code, url }: { title: string; code: string; url: string }) =>
+  url || (code && /amazon/i.test(title) ? 'https://www.amazon.it/gc/redeem' : '')

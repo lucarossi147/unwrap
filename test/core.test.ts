@@ -29,7 +29,7 @@ describe('link', () => {
 describe('validate', () => {
   it('reports missing fields by path', () => {
     const result = validate(blankPresent)
-    expect(result.ok ? [] : Object.keys(result.errors)).toEqual(['to', 'gifts.0.title', 'gifts.0.code'])
+    expect(result.ok ? [] : Object.keys(result.errors)).toEqual(['to', 'gifts.0.title'])
   })
   it('adds https:// when missing', () => {
     expect(media('amazon.it/x')).toMatchObject({ ok: true, present: { gifts: [{ url: 'https://amazon.it/x' }] } })
@@ -46,9 +46,10 @@ describe('validate', () => {
 })
 
 it('finds where to redeem a voucher', () => {
-  expect(redeemUrl({ title: 'Buono AMAZON', url: '' })).toContain('amazon.it/gc/redeem')
-  expect(redeemUrl({ title: 'Amazon', url: 'https://x.it' })).toBe('https://x.it')
-  expect(redeemUrl({ title: 'Libreria', url: '' })).toBe('')
+  expect(redeemUrl({ title: 'Buono AMAZON', code: 'X', url: '' })).toContain('amazon.it/gc/redeem')
+  expect(redeemUrl({ title: 'Amazon', code: '', url: 'https://x.it' })).toBe('https://x.it')
+  expect(redeemUrl({ title: 'Libreria', code: 'X', url: '' })).toBe('')
+  expect(redeemUrl({ title: 'Amazon', code: '', url: '' })).toBe('')
 })
 
 describe('dates', () => {

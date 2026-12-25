@@ -31,7 +31,7 @@ const Body = ({ gift, today }: { gift: Gift; today: Date }) => {
         <p>Buono</p>
         <h2>{gift.title}</h2>
         {gift.amount && <p class="amount">{gift.amount}</p>}
-        <Code code={gift.code} />
+        {gift.code && <Code code={gift.code} />}
         <Until date={gift.until} />
         <Go href={redeemUrl(gift)}>Riscatta il buono</Go>
       </>

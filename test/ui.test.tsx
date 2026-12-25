@@ -49,7 +49,7 @@ it('creates a link holding exactly the present written', async () => {
   type('Per', 'Anna')
   type(/Dedica/, 'Auguri')
   type('Negozio', 'Amazon')
-  type('Codice', 'XYZ')
+  type(/^Codice/, 'XYZ')
   fireEvent.click(screen.getByLabelText('Cuori'))
   fireEvent.click(screen.getByLabelText('Notte'))
   fireEvent.click(screen.getByLabelText('Oro'))
@@ -140,6 +140,13 @@ it('shows every gift kind and link domains', () => {
   render(<>{present.gifts.map(g => <GiftView key={g.kind} gift={g} today={new Date(2027, 0, 6)} />)}</>)
   for (const t of ['50 €', 'Arriva domani', 'Una cena', 'photos.google.com', 'www.amazon.it']) screen.getByText(t)
   screen.getByText(/31 dicembre/)
+})
+
+it('shows a voucher without a code', () => {
+  render(<GiftView gift={{ kind: 'voucher', title: 'Amazon', amount: '50 €', code: '', url: '', until: '', note: '' }} />)
+  screen.getByText('50 €')
+  expect(screen.queryByRole('button')).toBeNull()
+  expect(screen.queryByRole('link')).toBeNull()
 })
 
 it('reports a failed copy', async () => {

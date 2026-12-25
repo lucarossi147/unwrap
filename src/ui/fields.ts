@@ -8,12 +8,12 @@ const note: Field = { label: 'Due righe su questo regalo (facoltativo)', type: '
 /** A field added to the model and forgotten here is a compile error. */
 export const kinds: { readonly [K in Kind]: { name: string; fields: FieldsOf<K> } } = {
   voucher: {
-    name: 'Buono con codice',
+    name: 'Buono acquisto',
     fields: {
       title: { label: 'Negozio', placeholder: 'Amazon' },
       amount: { label: 'Valore (facoltativo)', placeholder: '50 €' },
-      code: { label: 'Codice' },
-      url: { label: 'Link per riscattarlo (facoltativo)', type: 'url', hint: 'Per Amazon lo aggiungo io.' },
+      code: { label: 'Codice (facoltativo)' },
+      url: { label: 'Link per riscattarlo (facoltativo)', type: 'url', hint: 'Se c’è un codice Amazon, lo aggiungo io.' },
       until: { label: 'Scadenza (facoltativa)', type: 'date' },
       note,
     },
