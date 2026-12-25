@@ -24,5 +24,3 @@ npm run build   # type check and build into dist/
 ## Deployment
 
 Every push to `main` runs the tests and deploys. First time only: Settings, Pages, Source: **GitHub Actions**.
-
-If you rename the repository, update `og:image` in `index.html`.
