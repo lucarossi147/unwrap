@@ -61,7 +61,7 @@ main { min-height: 100svh; background: var(--table); color: var(--ink); transiti
 
 /* Creating */
 .create { display: grid; gap: 2rem; padding: 2rem 1.25rem 4rem; }
-.create header { display: grid; gap: .8rem; max-width: 34rem; }
+.create > header { display: grid; gap: .8rem; max-width: 34rem; }
 .preview { display: grid; justify-items: center; }
 .preview .parcel { width: min(100%, 19rem); }
 .preview .inside { min-height: 17rem; }
@@ -85,8 +85,9 @@ form > section > button, form > .primary { justify-self: start; }
 ::placeholder { color: color-mix(in srgb, var(--ink) 60%, #fff); }
 .error { color: #9c0f25; font-weight: 600; }
 .gift-form { display: grid; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--ink); min-width: 0; }
-.gift-form legend { font-size: 1.2rem; font-weight: 700; padding: 0; margin-bottom: .6rem; }
-.gift-form .quiet { justify-self: start; }
+.gift-form header { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; }
+.gift-form h3 { margin: 0; font-size: 1.2rem; }
+.gift-form header button { padding: .5rem .9rem; }
 .share { display: grid; gap: 1rem; padding: 1.5rem; background: #fff; }
 .foot { justify-content: space-between; }
 

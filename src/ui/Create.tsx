@@ -73,8 +73,11 @@ const Choice = <T extends string>({ legend, options, value, background, onPick }
 type GiftFormProps = { gift: Gift; index: number; errors: Errors; onChange: (gift: Gift) => void; onRemove: (() => void) | undefined }
 
 const GiftForm = ({ gift, index, errors, onChange, onRemove }: GiftFormProps) => (
-  <fieldset class="gift-form">
-    <legend>Pacchetto {index + 1}</legend>
+  <div class="gift-form" role="group" aria-labelledby={`gift-${index}`}>
+    <header>
+      <h3 id={`gift-${index}`}>Pacchetto {index + 1}</h3>
+      {onRemove && <button type="button" aria-label={`Rimuovi pacchetto ${index + 1}`} onClick={onRemove}>Rimuovi</button>}
+    </header>
     <div class="field">
       <label for={`kind-${index}`}>Cosa c’è dentro</label>
       <select id={`kind-${index}`} value={gift.kind} onChange={e => onChange({ ...blankGift(e.currentTarget.value as Kind), title: gift.title, note: gift.note })}>
@@ -86,8 +89,7 @@ const GiftForm = ({ gift, index, errors, onChange, onRemove }: GiftFormProps) =>
         value={(gift as Record<string, string>)[name] ?? ''}
         onInput={value => onChange({ ...gift, [name]: value })} />
     ))}
-    {onRemove && <button type="button" class="quiet" onClick={onRemove}>Togli questo pacchetto</button>}
-  </fieldset>
+  </div>
 )
 
 const Share = ({ url, to }: { url: string; to: string }) => {
