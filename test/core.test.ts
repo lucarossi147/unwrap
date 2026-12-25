@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { daysUntil, describeArrival } from '../src/dates.ts'
 import { blankGift, blankPresent, redeemUrl, validate } from '../src/gift.ts'
 import { decode, encode } from '../src/link.ts'
+import { photoUrl, previewUrl } from '../src/preview.ts'
 import { between, intact, jagged, tear, tornRatio } from '../src/tear.ts'
 import { colors, patterns, tileUrl } from '../src/wrapping.ts'
 import { present } from './fixtures.ts'
@@ -50,6 +51,28 @@ it('finds where to redeem a voucher', () => {
   expect(redeemUrl({ title: 'Amazon', code: '', url: 'https://x.it' })).toBe('https://x.it')
   expect(redeemUrl({ title: 'Libreria', code: 'X', url: '' })).toBe('')
   expect(redeemUrl({ title: 'Amazon', code: '', url: '' })).toBe('')
+})
+
+describe('preview', () => {
+  const thumbnail = 'https://drive.google.com/thumbnail?id=a-B_1&sz=w1000'
+  it.each([
+    ['https://drive.google.com/file/d/a-B_1/view?usp=drivesdk', thumbnail],
+    ['https://drive.google.com/open?id=a-B_1', thumbnail],
+    ['https://drive.google.com/drive/folders/a-B_1', ''],
+    ['https://youtu.be/abc123?t=4', 'https://i.ytimg.com/vi/abc123/hqdefault.jpg'],
+    ['https://www.youtube.com/watch?v=abc123', 'https://i.ytimg.com/vi/abc123/hqdefault.jpg'],
+    ['https://youtube.com/shorts/abc123', 'https://i.ytimg.com/vi/abc123/hqdefault.jpg'],
+    ['https://youtube.com/@someone', ''],
+    ['https://example.com/a.JPG?x=1', 'https://example.com/a.JPG?x=1'],
+    ['https://photos.app.goo.gl/x', ''],
+    ['http://example.com/a.jpg', ''],
+    ['not a link', ''],
+  ])('%s -> %s', (link, image) => expect(previewUrl(link)).toBe(image))
+  it('trusts unrecognized addresses only in photo fields', () => {
+    expect(photoUrl('https://cdn.example.com/img?id=1')).toBe('https://cdn.example.com/img?id=1')
+    expect(photoUrl('https://drive.google.com/drive/folders/a')).toBe('')
+    expect(photoUrl('')).toBe('')
+  })
 })
 
 describe('dates', () => {
